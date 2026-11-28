@@ -9,14 +9,23 @@ export const LandingIntro = () => {
   return (
     <div className="min-h-[75vh] h-auto px-[4vw] py-[3vh] flex items-center text-[#f5f5f5] flex-col justify-center text-center px-[3vw] md:flex-row md:justify-center md:text-left">
       <div className="bg-[#1a1a1a] w-[65%] md:w-[55%] h-[300px] md:h-[500px] m-8 p-6 flex flex-col justify-center items-center rounded-[10px]">
-        <div
+        {/* <div
           style={{
             backgroundImage: `url(${profilePhoto})`,
             backgroundPositionY: "60%",
             backgroundSize: "110%",
           }}
           className="w-full h-full rounded-[10px] bg-cover bg-center bg-no-repeat"
-        ></div>
+        ></div> */}
+        <div className="w-full h-full rounded-[10px] overflow-hidden">
+          <img
+            src={profilePhoto}
+            alt="Agnes"
+            fetchPriority="high"
+            className="w-full h-full object-cover scale-110"
+            style={{ objectPosition: "center 60%" }}
+          />
+        </div>
       </div>
       <div className="flex flex-col gap-4 max-w-[800px] px-10 py-4">
         <p className="text-[2rem] font-extrabold text-[white]">Hi, I'm Agnes</p>
@@ -62,16 +71,28 @@ export const PortfolioSelectionSection = () => (
 const PortfolioType = ({ image, link, name }) => {
   const navigate = useNavigate();
   return (
+    // <div
+    //   className="relative h-[35vh] md:h-auto md:w-[50vw] p-[10vh] [5vw] text-white flex flex-col items-center justify-center text-center overflow-hidden"
+    //   style={{
+    //     backgroundImage: `url(${image})`,
+    //     backgroundSize: "cover",
+    //     backgroundPosition: "right",
+    //   }}
+    //   onClick={() => navigate(link)}
+    // >
+    //   <p className="text-[1.5rem] font-semibold">{name}</p>
+    // </div>
     <div
-      className="relative h-[35vh] md:h-auto md:w-[50vw] p-[10vh] [5vw] text-white flex flex-col items-center justify-center text-center overflow-hidden"
-      style={{
-        backgroundImage: `url(${image})`,
-        backgroundSize: "cover",
-        backgroundPosition: "right",
-      }}
+      className="relative h-[35vh] md:h-auto md:w-[50vw] px-[5vw] text-white flex flex-col items-center justify-center text-center overflow-hidden cursor-pointer"
       onClick={() => navigate(link)}
     >
-      <p className="text-[1.5rem] font-semibold">{name}</p>
+      <img
+        src={image}
+        alt=""
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover object-right"
+      />
+      <p className="relative text-[1.5rem] font-semibold">{name}</p>
     </div>
   );
 };

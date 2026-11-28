@@ -1,13 +1,8 @@
 import { useNavigate } from "react-router-dom";
-// import profilePhoto from "../../assets/profile-photo.jpg";
-// import aboutMeImg from "../../assets/about-me.jpg";
-// import projectsImg from "../../assets/projects.jpg";
+import profilePhoto from "../../assets/profile-photo.jpg";
+import aboutMeImg from "../../assets/about-me.jpg";
+import projectsImg from "../../assets/projects.jpg";
 import "font-awesome/css/font-awesome.min.css";
-
-const BASE = "https://agnes-tjokrosetio.github.io/personal/#/"; // "/" locally, or e.g. "/personal/" if base is set in vite.config
-const profilePhoto = `${BASE}profile-photo.jpg`;
-const aboutMeImg = `${BASE}about-me.jpg`;
-const projectsImg = `${BASE}projects.jpg`;
 
 export const LandingIntro = () => {
   const navigate = useNavigate();

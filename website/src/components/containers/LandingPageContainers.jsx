@@ -53,7 +53,7 @@ export const LandingIntro = () => {
 };
 
 export const PortfolioSelectionSection = () => (
-  <div className="h-[40vh] flex justify-center flex-col md:flex-row">
+  <div className="md:h-[40vh] flex justify-center flex-col md:flex-row">
     <PortfolioType image={aboutMeImg} link="/aboutme" name="About Me" />
     <PortfolioType image={projectsImg} link="/projects" name="View My Projects" />
   </div>
@@ -63,11 +63,11 @@ const PortfolioType = ({ image, link, name }) => {
   const navigate = useNavigate();
   return (
     <div
-      className="relative md:w-[50vw] p-[10vh] [5vw] text-white flex flex-col items-center justify-center text-center overflow-hidden"
+      className="relative h-[35vh] md:h-auto md:w-[50vw] p-[10vh] [5vw] text-white flex flex-col items-center justify-center text-center overflow-hidden"
       style={{
         backgroundImage: `url(${image})`,
         backgroundSize: "cover",
-        backgroundPosition: "left",
+        backgroundPosition: "right",
       }}
       onClick={() => navigate(link)}
     >

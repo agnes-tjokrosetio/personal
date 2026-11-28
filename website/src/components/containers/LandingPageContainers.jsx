@@ -1,8 +1,13 @@
 import { useNavigate } from "react-router-dom";
-import profilePhoto from "../../assets/profile-photo.jpg";
-import aboutMeImg from "../../assets/about-me.jpg";
-import projectsImg from "../../assets/projects.jpg";
+// import profilePhoto from "../../assets/profile-photo.jpg";
+// import aboutMeImg from "../../assets/about-me.jpg";
+// import projectsImg from "../../assets/projects.jpg";
 import "font-awesome/css/font-awesome.min.css";
+
+const BASE = "https://agnes-tjokrosetio.github.io/personal/#/"; // "/" locally, or e.g. "/personal/" if base is set in vite.config
+const profilePhoto = `${BASE}profile-photo.jpg`;
+const aboutMeImg = `${BASE}about-me.jpg`;
+const projectsImg = `${BASE}projects.jpg`;
 
 export const LandingIntro = () => {
   const navigate = useNavigate();
@@ -10,19 +15,26 @@ export const LandingIntro = () => {
     <div className="min-h-[75vh] h-auto px-[4vw] py-[3vh] flex items-center text-[#f5f5f5] flex-col justify-center text-center px-[3vw] md:flex-row md:justify-center md:text-left">
       <div className="bg-[#1a1a1a] w-[65%] md:w-[55%] h-[300px] md:h-[500px] m-8 p-6 flex flex-col justify-center items-center rounded-[10px]">
         <div
-          style={{ backgroundImage: `url(${profilePhoto})`, backgroundPositionY: "60%", backgroundSize: "110%" }}
+          style={{
+            backgroundImage: `url(${profilePhoto})`,
+            backgroundPositionY: "60%",
+            backgroundSize: "110%",
+          }}
           className="w-full h-full rounded-[10px] bg-cover bg-center bg-no-repeat"
         ></div>
       </div>
       <div className="flex flex-col gap-4 max-w-[800px] px-10 py-4">
         <p className="text-[2rem] font-extrabold text-[white]">Hi, I'm Agnes</p>
-        <p className="text-[1.5rem] text-gray-300 font-medium">Commerce / Computer Science Student</p>
+        <p className="text-[1.5rem] text-gray-300 font-medium">
+          Commerce / Computer Science Student
+        </p>
         <p className="text-[1rem] text-[#f0f0f0] max-w-[600px]">
-          I am a 4th year UNSW student studying a <b>Bachelor of Computer Science / Commerce</b>, majoring in Computer
-          Science and Finance.
+          I am a 4th year UNSW student studying a <b>Bachelor of Computer Science / Commerce</b>,
+          majoring in Computer Science and Finance.
         </p>
         <p className="text-[1rem] text-white">
-          This website has been created to to showcase my portfolio, including my projects and my activities!
+          This website has been created to to showcase my portfolio, including my projects and my
+          activities!
         </p>
         <div className="flex flex-wrap gap-4 mt-4 md:justify-start justify-center">
           {/* <button
@@ -57,7 +69,11 @@ const PortfolioType = ({ image, link, name }) => {
   return (
     <div
       className="relative md:w-[50vw] p-[10vh] [5vw] text-white flex flex-col items-center justify-center text-center overflow-hidden"
-      style={{ backgroundImage: `url(${image})`, backgroundSize: "cover", backgroundPosition: "left" }}
+      style={{
+        backgroundImage: `url(${image})`,
+        backgroundSize: "cover",
+        backgroundPosition: "left",
+      }}
       onClick={() => navigate(link)}
     >
       <p className="text-[1.5rem] font-semibold">{name}</p>
